@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ohaio's Imposter</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <h1 class="title">OHAIO'S IMPOSTER</h1>
+    </nav>
+
+    <main>
+        <form id="gameForm" method="POST" action="{% url 'next_view' %}">
+            {% csrf_token %}
+            
+            <div class="container">
+                <h3>Players / მოთამაშეები:</h3>
+                <table class="players-table" id="playersTable"></table>
+                <button type="button" id="editPlayerListBtn" class="add-player-btn">✏️ Edit Playerlist</button>
+            </div>
+
+            <div class="container">
+                <h3>Categories / კატეგორიები</h3>
+                <table class="category-table">
+                    <tr><td class="category-name">📝 General words / ზოგადი სიტყვები</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" checked name="General"></td></tr>
+                    <tr><td class="category-name">🇬🇪 Famous people (Georgians) / ცნობილი ადამიანები(ქართველები)</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Georgians"></td></tr>
+                    <tr><td class="category-name">🌍 Famous people 2 (Foreigners) / ცნობილი ადამიანები 2(უცხოელები)</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Foreigners"></td></tr>
+                    <tr><td class="category-name">🍔🍹 Food & Drinks / საჭმელები და სასმელები</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Food"></td></tr>
+                    <tr><td class="category-name">🏷️ Brands & Logos / ბრენდები და ლოგოები</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Brands"></td></tr>
+                    <tr><td class="category-name">🌎 Countries & Cities / ქვეყნები და ქალაქები</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Countries"></td></tr>
+                    <tr><td class="category-name">😄 Emotions & Feelings / ემოციები და გრძნობები</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Emotions"></td></tr>
+                    <tr><td class="category-name">🎯 Hobbies & Activities / ჰობი და აქტივობა</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Hobbies"></td></tr>
+                    <tr><td class="category-name">🎬 Movies & Series / ფილმები და სერიალები</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Movies"></td></tr>
+                    <tr><td class="category-name">💼 Professions / პროფესიები</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Professions"></td></tr>
+                    <tr><td class="category-name">🎵 Georgian Popular Songs / ქართული პოპულარული სიმღერები</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="GE Songs"></td></tr>
+                    <tr><td class="category-name">🌐 International Popular Songs / საერთაშორისო პოპულარული სიმღერები</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Int Songs"></td></tr>
+                    <tr><td class="category-name">🦸 Superheroes / სუპერგმირები</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Superheroes"></td></tr>
+                    <tr><td class="category-name">🌳 Nature / ბუნება</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Nature"></td></tr>
+                    <tr><td class="category-name">💻 Internet Culture / ინტერნეტ კულტურა</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Internet"></td></tr>
+                    <tr><td class="category-name">🐾 Animals / ცხოველები</td><td class="category-actions"><input type="checkbox" value="1" class="category-toggle" name="Animals"></td></tr>
+                </table>
+            </div>
+
+            <div class="settings-container">
+
+            <input type="checkbox" name="troll_mode" class="setting-toggle">
+
+                <div class="setting-item">
+                    <span class="setting-label">Time Limits / დროის შეზღუდვა</span>
+                    <input type="checkbox" name="time_limit" class="setting-toggle" checked>
+                </div>
+
+                <div class="setting-item">
+                    <span class="setting-label">Hint for Imposter / მინიშნება იმპოსტერისთვის</span>
+                    <input type="checkbox" name="hint_for_imposter" class="setting-toggle" value="1">
+                </div>
+
+                <div class="setting-item">
+                    <span class="setting-label">Troll Mode (Everyone is Imposter) / ტროლი რეჟიმი (ყველა იმპოსტერი)</span>
+                    <input type="checkbox" name="troll_mode" class="setting-toggle">
+                </div>
+
+                <div class="setting-item">
+                    <span class="setting-label">Impostor Count / იმპოსტერების რაოდენობა</span>
+                    <input type="number" name="impostor_count" class="impostor-count" min="1" max="10" value="1">
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">▶ Start Game</button>
+        </form>
+    </main>
+
+    <!-- Player Overlay -->
+    <div class="players-overlay" id="playersOverlay">
+        <div class="players-top-container">
+            <h3>Players / მოთამაშეები</h3>
+            <div id="playerList"></div>
+            <div class="player-footer-buttons">
+                <button type="button" id="addPlayerBtn" class="add-player-btn">➕ Add Player</button>
+                <button type="button" id="closePlayerOverlay" class="save-playerlist-btn">💾 Done</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2024 Ohaio's Imposter. All rights reserved.</p>
+        <p>Developed by <a href="#" class="footer-link">Saba Dumbadze</a></p>
+    </footer>
+
+    <script src="{% static 'index.js' %}"></script>
+</body>
+</html>
